@@ -681,7 +681,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
         <div><b>$0</b>to see a preview</div>
         <div><b>Same day</b>previews</div>
         <div><b>1 person</b>start to finish</div>
-        <div><b><span id="liveN">2</span><a class="live-badge" href="#work" title="See the live sites"><i></i>LIVE</a></b><span id="liveL">sites built &amp; live</span></div>
+        <div><b><span id="liveN">3</span><a class="live-badge" href="#work" title="See the live sites"><i></i>LIVE</a></b><span id="liveL">sites built &amp; live</span></div>
       </div>
     </div>
 
@@ -1212,7 +1212,7 @@ $("#barGo").addEventListener("click",()=>show("pane-small"));})();
 })();
 
 /* ---------- live sites counter: counts every "Live client" card in Work ---------- */
-(function(){const n=document.querySelectorAll('.proj .chip.live').length+1;/* +1 = this site */$('#liveN').textContent=n;$('#liveL').textContent=(n===1?'site':'sites')+' built & live';})();
+(function(){const n=document.querySelectorAll('.proj .chip.live').length+2;/* +2 = this site + Shear Renew (no card yet) */$('#liveN').textContent=n;$('#liveL').textContent=(n===1?'site':'sites')+' built & live';})();
 
 /* ---------- a la carte list ---------- */
 (function(){
