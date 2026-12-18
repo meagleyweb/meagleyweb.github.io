@@ -250,12 +250,12 @@ textarea.in{min-height:104px;resize:vertical;display:block}
     <figure><img src="ridgeline.jpg" width="800" height="475" loading="lazy" alt="Ridgeline Coffee sample website"><figcaption><b>Ridgeline Coffee</b>Sample site</figcaption></figure>
     <figure><img src="hollowcreek.jpg" width="800" height="475" loading="lazy" alt="Hollow Creek Lawn sample website"><figcaption><b>Hollow Creek Lawn</b>Sample site</figcaption></figure>
   </div>
-  <p class="ask">Stuck on a question? Text me at <a href="sms:+18035091640">803-509-1640</a>.</p>
+  <p class="ask">Stuck on a question? Text me at <a href="sms:+14792070027">479-207-0027</a>.</p>
 </aside>
 </main>
 
 <script>
-const WEB3FORMS_KEY='099815b7-fcbb-4f32-9300-61c6b24480c8', EMAIL='jacob@meagley.tech', PHONE='803-509-1640';
+const WEB3FORMS_KEY='099815b7-fcbb-4f32-9300-61c6b24480c8', EMAIL='jacob@meagley.tech', PHONE='479-207-0027';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const form=$('#form'), steps=$$('.step'), KEY='mwd-questionnaire';
 let cur=0, sending=false, vibeOrder=[];
@@ -417,6 +417,12 @@ form.addEventListener('submit',e=>{
 });
 
 async function send(){
+  if(sending)return;
+  if(form.elements.botcheck.checked){
+    $('#sendErr').textContent='Unable to submit. Please email '+EMAIL+' if you need help.';
+    $('#sendErr').hidden=false;
+    return;
+  }
   sending=true;const b=$('#next');b.disabled=true;b.textContent='Sending…';$('#sendErr').hidden=true;
   const who=get('business')||get('name');
   const data={access_key:WEB3FORMS_KEY,subject:'Website questionnaire: '+who,from_name:'Meagley Web Design questionnaire',botcheck:form.elements.botcheck.checked};
@@ -424,9 +430,9 @@ async function send(){
   LABELS.forEach((_,i)=>answers(i,true).forEach(([l,v])=>{if(l!=='Email')data[l]=v}));
   try{
     const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
-    if(!(await r.json()).success)throw 0;
+    if(!r.ok||(await r.json()).success!==true)throw 0;
     try{localStorage.removeItem(KEY)}catch(e){}
-    if(window.mwdCount)mwdCount('questionnaire');
+    try{if(window.mwdCount)mwdCount('questionnaire')}catch(e){}
     done();
   }catch(e){
     sending=false;b.disabled=false;b.textContent='Try again';
@@ -440,7 +446,7 @@ $('#copy').onclick=async()=>{
 };
 function done(){
   const first=get('name').split(' ')[0], box=el('div','done'), h=el('h1','',`Thanks, ${first}. I got it!`);h.tabIndex=-1;
-  const ol=el('ol');["I'll read through your answers and reach out if I have questions.","I'll put together a first look for you to see.","You tell me what to change, and we go from there."].forEach(x=>ol.append(el('li','',x)));
+  const ol=el('ol');["I'll read through your answers and reach out if I have questions.","If we haven't agreed on the project yet, I'll send a free quote for your review.","Once the scope is agreed and any required deposit is received, I'll work with you on the design and next steps."].forEach(x=>ol.append(el('li','',x)));
   const p=el('p','intro','Have a logo, photos or a font file? Text or email them to me whenever you have a minute.');p.style.marginTop='26px';
   const n=el('div','nav');n.style.marginTop='18px';
   const a=el('a','btn','Text '+PHONE);a.href='sms:+1'+PHONE.replace(/\D/g,'');
